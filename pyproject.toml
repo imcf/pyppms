@@ -6,11 +6,18 @@ authors = [
   { name = "Niko Ehrenfeuchter", email = "nikolaus.ehrenfeuchter@unibas.ch" },
   { name = "Laurent Guerard", email = "laurent.guerard@unibas.ch" },
 ]
-version = "0.0.0"
+dynamic = ["version"]
 requires-python = ">=3.11,<4"
 
-license = "GPLv3"
+license = "GPL-3.0-or-later"
 keywords = ["ppms", "pumapi", "booking-system", "reservation-system"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
 
 dependencies = [
   "requests (>=2.34.2,<3.0.0)",
@@ -19,28 +26,66 @@ dependencies = [
 ]
 
 
-[tool.poetry]
-name = "pyppms"
-version = "0.0.0"
-documentation = "https://imcf.one/apidocs/pyppms/pyppms.html"
-homepage = "https://pypi.org/project/pyppms/"
-repository = "https://github.com/imcf/pyppms"
+[project.urls]
+Documentation = "https://imcf.one/apidocs/pyppms/pyppms.html"
+Homepage = "https://pypi.org/project/pyppms/"
+Repository = "https://github.com/imcf/pyppms"
 
 
-[tool.poetry.group.dev.dependencies]
-pdoc = "^16.0.0"
-pytest = "^9.1.1"
-pytest-cov = "^7.1.0"
-pyyaml = "^6.0.3"
-ruff = "^0.16.1"
-ipython = "^9.16.1"
+[dependency-groups]
+test = [
+  "pytest>=9.1.1,<10",
+  "pytest-cov>=7.1.0,<8",
+  "pyyaml>=6.0.3,<7",
+]
+lint = [
+  "ruff>=0.16.1,<0.17",
+]
+docs = [
+  "pdoc>=16.0.0,<17",
+]
+interactive = [
+  "ipython>=9.16.1,<10",
+]
+dev = [
+  { include-group = "test" },
+  { include-group = "lint" },
+  { include-group = "docs" },
+  { include-group = "interactive" },
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
 
 [build-system]
-build-backend = "poetry_dynamic_versioning.backend"
-requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
+build-backend = "hatchling.build"
+requires = ["hatchling", "hatch-vcs"]
 
-[tool.poetry-dynamic-versioning]
-enable = true
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyppms"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "src",
+  "README.md",
+  "TESTING.md",
+  "CHANGELOG.md",
+  "pyproject.toml",
+  "resources/build-hooks/hatch-build.py",
+]
+
+# Replace the placeholder version string in the built wheel (the source tree is
+# left untouched), see hatch-build.py:
+[tool.hatch.build.hooks.custom]
+path = "resources/build-hooks/hatch-build.py"
+substitutions = [
+  { path = "src/pyppms/__init__.py", pattern = '(__version__ = ")[^"]*(")' },
+]
+
 
 [tool.pytest.ini_options]
 addopts = "-rs -vv --cov=pyppms --cov-report html --maxfail=1"
