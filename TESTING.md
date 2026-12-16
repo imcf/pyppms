@@ -19,17 +19,17 @@ categories:
 * tests using ***mocked*** responses to simulate specific behavior of PPMS that cannot
   be triggered otherwise
 
-### Development installation through poetry
+### Development installation through uv
 
-The project is using [poetry][t2] for packaging and dependency management. To set up a
+The project is using [uv][t2] for packaging and dependency management. To set up a
 development environment and prepare for testing use the command below, it will set up a
-fresh *virtual environment* with the correct dependencies and install the project in
-***editable*** mode:
+fresh *virtual environment* (`.venv`) with the correct dependencies (including the ones
+for development) and install the project in ***editable*** mode:
 
 ```bash
 git clone https://github.com/imcf/pyppms
 cd pyppms
-poetry install
+uv sync
 ```
 
 ### Cached Testing
@@ -68,11 +68,11 @@ top bar and finally hit the `Create PUMAPI key` button.
 
 ## Running Tests
 
-Once everything is set up, you should be good to simply type `poetry run pytest` on the
+Once everything is set up, you should be good to simply type `uv run pytest` on the
 command line, the output should look something like this:
 
 ```text
-poetry run pytest
+uv run pytest
 ============================ test session starts =============================
 platform linux -- Python 3.8.10, pytest-7.1.1, pluggy-1.0.0
 cachedir: .pytest_cache
@@ -127,7 +127,7 @@ PPMS, then log into the web interface with your browser and manually create the 
 items:
 
 ```bash
-poetry run python tests/show_required_ppms_values.py
+uv run python tests/show_required_ppms_values.py
 ```
 
 Remarks / additional details:
@@ -168,8 +168,8 @@ First run the most time-consuming tests that will fetch all users from your PPMS
 can easily take several minutes, depending on your PPMS instance):
 
 ```bash
-poetry run pytest --online tests/test_ppms.py::test_get_users
-poetry run pytest --online tests/test_ppms.py::test_get_admins
+uv run pytest --online tests/test_ppms.py::test_get_users
+uv run pytest --online tests/test_ppms.py::test_get_admins
 ```
 
 As a result, the `tests/cached_responses/stage_0/getuser/` directory will be cluttered
@@ -218,7 +218,7 @@ Now run all `--online` tests - with the just (re-)created cache files for the us
 admins, this should only take a few seconds:
 
 ```bash
-poetry run pytest --online
+uv run pytest --online
 ```
 
 Then, check the remaining re-created cache files for their content:
@@ -293,4 +293,4 @@ git restore \
 ```
 
 [t1]: https://pytest.org
-[t2]: https://python-poetry.org
+[t2]: https://docs.astral.sh/uv/
