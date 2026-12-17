@@ -4,7 +4,7 @@
 
 NOTE: potentially breaking changes are flagged with a 🧨 symbol.
 
-## 4.0.1
+## 4.0.2
 
 ### 🐛 Fixed
 
@@ -28,6 +28,12 @@ NOTE: potentially breaking changes are flagged with a 🧨 symbol.
   environment and [hatchling][hatchling] for building now (instead of poetry),
   the version being derived from the git tags. See `TESTING.md` for setting up
   the development environment.
+
+## 4.0.1
+
+Released by mistake from the state of 4.0.0, the published packages are
+identical to 4.0.0 (apart from the version) and have been yanked on PyPI. The
+changes intended for 4.0.1 are part of 4.0.2.
 
 ## 4.0.0
 
