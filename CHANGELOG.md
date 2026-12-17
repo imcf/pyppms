@@ -4,6 +4,15 @@
 
 NOTE: potentially breaking changes are flagged with a 🧨 symbol.
 
+## 4.0.3
+
+### 🐛 Fixed
+
+- **🐼 Pandas warnings**: parsing PUMAPI responses doesn't trigger a
+  `Pandas4Warning` (shown from pandas 3.1 on) any more when numeric fields are
+  empty. Without the fix, such responses would fail to parse with pandas 4. The
+  parsed data stays the same.
+
 ## 4.0.2
 
 ### 🐛 Fixed

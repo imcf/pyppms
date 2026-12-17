@@ -92,6 +92,10 @@ addopts = "-rs -vv --cov=pyppms --cov-report html --maxfail=1"
 markers = [
   "online: enables tests requiring connection to a real PUMAPI (as opposed to a local cache)",
 ]
+# fail on pandas warnings about changes that will raise errors in pandas 4:
+filterwarnings = [
+  "error::pandas.errors.Pandas4Warning",
+]
 
 [tool.ruff.lint]
 # exclude = [
