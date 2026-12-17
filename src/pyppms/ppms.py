@@ -1259,6 +1259,12 @@ class PpmsConnection:
     def get_users_with_access_to_system(self, system_id):
         """Get a list of usernames allowed to book the system with the given ID.
 
+        Note that PUMAPI doesn't report an error for a system ID that doesn't
+        exist, but returns a list having only the entry "S:admin", so the
+        result can't be told apart from a system whose only permitted user is
+        `admin`. A username may be listed more than once, as PUMAPI may return
+        several entries of a user with different permission levels.
+
         Parameters
         ----------
         system_id : int or int-like
@@ -1268,7 +1274,7 @@ class PpmsConnection:
         -------
         list(str)
             A list of usernames ('login') with permissions to book the system
-            with the given ID in PPMS.
+            with the given ID in PPMS, possibly containing duplicates.
 
         Raises
         ------

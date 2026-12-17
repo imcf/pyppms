@@ -4,6 +4,37 @@
 
 NOTE: potentially breaking changes are flagged with a 🧨 symbol.
 
+## 4.0.2
+
+### 🐛 Fixed
+
+- **🏷️ Package version**: `pyppms.__version__` now reports the actual version
+  of the installed package. It was meant to be replaced at build time before,
+  but the published packages still had the placeholder `0.0.0`.
+- **⚖️ License metadata**: the license is now given as `GPL-3.0-or-later` (an
+  SPDX expression), the package doesn't show up as "Other/Proprietary License"
+  on PyPI any more.
+
+### 📝 Documentation
+
+- **🔑 System booking permissions**: the docstring of
+  `pyppms.ppms.PpmsConnection.get_users_with_access_to_system` now mentions
+  that PUMAPI doesn't report an error for an invalid system ID (it returns a
+  list having only `admin`), and that a username may be listed more than once.
+
+### 🧑‍💻 Development
+
+- **📦 uv and hatchling**: the project uses [uv][uv] for the development
+  environment and [hatchling][hatchling] for building now (instead of poetry),
+  the version being derived from the git tags. See `TESTING.md` for setting up
+  the development environment.
+
+## 4.0.1
+
+Released by mistake from the state of 4.0.0, the published packages are
+identical to 4.0.0 (apart from the version) and have been yanked on PyPI. The
+changes intended for 4.0.1 are part of 4.0.2.
+
 ## 4.0.0
 
 ### 🧨 Breaking Changes
@@ -219,3 +250,5 @@ NOTE: potentially breaking changes are flagged with a 🧨 symbol.
   - `pyppms.booking.PpmsBooking.from_booking_request()`
 
 [pandas]: https://pandas.pydata.org/
+[uv]: https://docs.astral.sh/uv/
+[hatchling]: https://hatch.pypa.io/latest/

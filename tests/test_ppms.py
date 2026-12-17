@@ -493,6 +493,37 @@ def test_get_users_with_access_to_system(
         ppms_connection.get_users_with_access_to_system(sys_id)
 
 
+@pytest.mark.parametrize("sys_id", [0, 999999])
+def test_get_users_with_access_to_system__invalid_id(ppms_connection, sys_id):
+    """Test get_users_with_access_to_system() with an invalid system ID.
+
+    PUMAPI doesn't report an error for a system ID that doesn't exist, but
+    returns a list having only the entry "S:admin" (checked on a production
+    instance on 2026-12-15), so it can't be told apart from a system whose only
+    permitted user is "admin".
+    """
+    allowed_users = ppms_connection.get_users_with_access_to_system(sys_id)
+    assert allowed_users == ["admin"]
+
+
+def test_get_users_with_access_to_system__other_facility(ppms_connection):
+    """Test get_users_with_access_to_system() with another facility's system.
+
+    PUMAPI returns the permissions of any system, also of the ones belonging to
+    a facility other than the one the API key is restricted to. The mocked
+    response is an anonymized one from a production instance (2026-12-15),
+    listing the login "other-a" twice with different levels, which is kept in
+    the returned list.
+    """
+    switch_cache_mocks(
+        ppms_connection,
+        "get_users_with_access_to_system__other_facility",
+        "permissions of a system of another facility",
+    )
+    allowed_users = ppms_connection.get_users_with_access_to_system(52)
+    assert allowed_users == ["admin", "other-a", "other-a", "other-b", "other-c"]
+
+
 def test_system_booking_permissions(ppms_connection):
     """Test the set_system_booking_permissions() method."""
     logd("Testing with an invalid permission level")

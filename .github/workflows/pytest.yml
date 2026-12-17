@@ -1,0 +1,53 @@
+name: Pytest 🧪
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - main
+    - devel
+    tags:
+    - "*-[0-9]+.*"
+  pull_request:
+    branches:
+    - main
+    - devel
+
+jobs:
+  pytest:
+
+    runs-on: ubuntu-24.04
+
+    steps:
+
+    - uses: actions/checkout@v7
+      name: 📥 Checkout repo
+      with:
+        # the full history including the tags, as the version of the installed
+        # project is derived from them (hatch-vcs):
+        fetch-depth: 0
+
+    # If you wanted to use multiple Python versions, you'd have specify a
+    # matrix in the job and reference the matrix python version here.
+    - name: 🔩🔧 Install uv and 🐍 Python
+      uses: astral-sh/setup-uv@v10.4.2
+      with:
+        python-version: "3.12"
+        enable-cache: true
+
+    # Install the dependencies (including the dev groups) and the project
+    # itself, failing if `uv.lock` doesn't match `pyproject.toml`:
+    - name: 🧾 Install dependencies and 🛖 project
+      run: uv sync --locked
+
+    # And finally run the tests.
+    - name: 🧪 Run Tests
+      run: |
+        cp -v resources/examples/pyppmsconf.py tests/
+        uv run pytest --color=yes --cov=src --cov-report=xml -vv
+
+    - name: 📤 Upload 📊 coverage reports to ☂ Codecov
+      uses: codecov/codecov-action@v7
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        slug: imcf/pyppms
