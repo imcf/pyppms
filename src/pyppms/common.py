@@ -151,7 +151,16 @@ def parse_pandas_csv(text, graceful=True) -> pd.DataFrame:
     # have to map them explicitly here:
     map_booleans = {"true": True, "false": False}
     df = df.replace(map_booleans)
-    # convert 'Nan' to empty strings:
+    # numeric columns having empty fields are parsed as 'float64' (missing values
+    # becoming 'NaN'), which can't hold an empty string - cast them to 'object'
+    # explicitly so the empty strings can be filled in below:
+    for column in df.columns:
+        if not pd.api.types.is_float_dtype(df[column]):
+            continue
+        if not df[column].isna().any():
+            continue
+        df[column] = df[column].astype(object)
+    # convert 'NaN' to empty strings:
     df = df.fillna("")
     # finally strip whitespace from column names (including *leading*!):
     df.columns = df.columns.str.strip()
